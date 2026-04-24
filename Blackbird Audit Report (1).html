@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackbird Audit Report — bigmart.com.np</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --obsidian:  #0B0D10;
+    --graphite:  #1A1F26;
+    --slate:     #2A313B;
+    --mist:      #3A4350;
+    --teal:      #1FD1C2;
+    --teal-dim:  rgba(31,209,194,0.12);
+    --teal-ring: rgba(31,209,194,0.25);
+    --white:     #FFFFFF;
+    --off:       #B8BEC7;
+    --muted:     #6B7480;
+    --warn:      #F59E0B;
+    --danger:    #EF4444;
+    --safe:      #8FBF9F;
+    --radius:    16px;
+  }
+
+  body {
+    background: #0D1014;
+    font-family: 'Inter', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 48px 24px;
+    min-height: 100vh;
+  }
+
+  /* ── Page shell ── */
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    margin: 0 auto;
+    background: var(--graphite);
+    border: 1px solid var(--slate);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ── Ambient glow ── */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(31,209,194,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* ══════════════════════════
+     HEADER
+  ══════════════════════════ */
+  .header {
+    background: var(--obsidian);
+    border-bottom: 1px solid var(--slate);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Teal accent line across the top of header */
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .header-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .header-date {
+    font-size: 13px;
+    color: var(--off);
+    margin-top: 3px;
+  }
+
+  /* ══════════════════════════
+     HERO BAND
+  ══════════════════════════ */
+  .hero {
+    padding: 40px 40px 36px;
+    border-bottom: 1px solid var(--slate);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .report-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border: 1px solid var(--slate);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .report-type .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .report-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .report-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Inter', monospace;
+    background: var(--obsidian);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    padding: 5px 12px;
+  }
+
+  /* ── Score dial ── */
+  .score-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .score-ring {
+    width: 120px;
+    height: 120px;
+    position: relative;
+  }
+
+  .score-ring svg {
+    transform: rotate(-90deg);
+  }
+
+  .score-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .score-denom {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .score-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ══════════════════════════
+     SUMMARY BAND
+  ══════════════════════════ */
+  .summary-band {
+    padding: 28px 40px;
+    border-bottom: 1px solid var(--slate);
+    background: rgba(255,255,255,0.015);
+  }
+
+  .summary-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--off);
+    max-width: 660px;
+  }
+
+  /* ══════════════════════════
+     METRICS ROW
+  ══════════════════════════ */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--slate);
+  }
+
+  .metric {
+    padding: 24px 28px;
+    border-right: 1px solid var(--slate);
+    text-align: center;
+  }
+
+  .metric:last-child { border-right: none; }
+
+  .metric-val {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+
+  .metric-key {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .val-danger { color: var(--danger); }
+  .val-warn   { color: var(--warn); }
+  .val-safe   { color: var(--safe); }
+  .val-teal   { color: var(--teal); }
+
+  /* ══════════════════════════
+     BODY SECTIONS
+  ══════════════════════════ */
+  .body {
+    padding: 36px 40px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* ── Section ── */
+  .section {
+    background: var(--obsidian);
+    border: 1px solid var(--slate);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .section-head {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--slate);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .section-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .section-body {
+    padding: 24px;
+  }
+
+  /* ── Issues ── */
+  .issues {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .issue {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--slate);
+  }
+
+  .issue:last-child { border-bottom: none; padding-bottom: 0; }
+  .issue:first-child { padding-top: 0; }
+
+  .issue-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .issue-icon.danger { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); }
+  .issue-icon.warn   { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2); }
+  .issue-icon.info   { background: rgba(31,209,194,0.08); border: 1px solid var(--teal-ring); }
+
+  .issue-label {
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .issue-desc {
+    font-size: 13px;
+    color: var(--off);
+    line-height: 1.65;
+  }
+
+  .severity-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-danger { background: rgba(239,68,68,0.1); color: #F87171; border: 1px solid rgba(239,68,68,0.2); }
+  .badge-warn   { background: rgba(245,158,11,0.1); color: #FCD34D; border: 1px solid rgba(245,158,11,0.2); }
+  .badge-info   { background: rgba(31,209,194,0.08); color: var(--teal); border: 1px solid var(--teal-ring); }
+
+  /* ── Quick wins ── */
+  .wins {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .win {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--slate);
+    border-radius: 10px;
+  }
+
+  .win-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-ring);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .win-text {
+    font-size: 13px;
+    color: var(--off);
+    line-height: 1.6;
+  }
+
+  /* ── Business impact ── */
+  .impact-text {
+    font-size: 14px;
+    color: var(--off);
+    line-height: 1.75;
+  }
+
+  .impact-highlight {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: rgba(31,209,194,0.05);
+    border: 1px solid var(--teal-ring);
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .impact-highlight-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .impact-highlight-text {
+    font-size: 13px;
+    color: var(--off);
+    line-height: 1.65;
+  }
+
+  .impact-highlight-text strong {
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* ══════════════════════════
+     FOOTER
+  ══════════════════════════ */
+  .footer {
+    border-top: 1px solid var(--slate);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--obsidian);
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-brand {
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .footer-right {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: var(--teal);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--obsidian);
+    text-decoration: none;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <div class="brand">
+      <!-- Falcon logo -->
+      <svg width="30" height="30" viewBox="0 0 120 120" fill="none">
+        <path d="M20 75 C20 75, 38 65, 58 48 L100 18 L92 32 L60 55 L78 50 L48 72 L66 68 L32 90 Z" fill="white"/>
+      </svg>
+      <span class="brand-name">Blackbird</span>
+    </div>
+    <div class="header-meta">
+      <div class="header-label">Website Audit Report</div>
+      <div class="header-date">Prepared · June 2025</div>
+    </div>
+  </div>
+
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div>
+      <div class="report-type">
+        <span class="dot"></span>
+        Business Audit
+      </div>
+      <h1 class="report-title">bigmart.com.np</h1>
+      <div class="report-url">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#6B7480" stroke-width="1"/><path d="M6 1C6 1 4 4 4 6s2 5 2 5M6 1c0 0 2 3 2 5s-2 5-2 5M1 6h10" stroke="#6B7480" stroke-width="1" stroke-linecap="round"/></svg>
+        https://bigmart.com.np/
+      </div>
+    </div>
+
+    <!-- Score ring -->
+    <div class="score-wrap">
+      <div class="score-ring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <!-- Track -->
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#2A313B" stroke-width="8"/>
+          <!-- Progress: 76% of circumference (314.16) = 238.76 -->
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1FD1C2" stroke-width="8"
+            stroke-dasharray="238.76 314.16"
+            stroke-linecap="round"/>
+        </svg>
+        <div class="score-inner">
+          <div class="score-num">76</div>
+          <div class="score-denom">/ 100</div>
+        </div>
+      </div>
+      <div class="score-label">Overall Score</div>
+    </div>
+  </div>
+
+
+  <!-- ══ SUMMARY ══ -->
+  <div class="summary-band">
+    <p class="summary-text">
+      bigmart.com.np has a strong SEO foundation (score: 92) but is held back by performance bottlenecks — a load time of 6.2s and an LCP of 8.4s. These issues risk eroding user trust and reducing the return on any SEO investment. The opportunities below are high-leverage and achievable quickly.
+    </p>
+  </div>
+
+
+  <!-- ══ METRICS ROW ══ -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-val val-danger">6.2s</div>
+      <div class="metric-key">Load Time</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val val-danger">8.4s</div>
+      <div class="metric-key">LCP</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val val-warn">55</div>
+      <div class="metric-key">Performance Score</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val val-safe">92</div>
+      <div class="metric-key">SEO Score</div>
+    </div>
+  </div>
+
+
+  <!-- ══ BODY ══ -->
+  <div class="body">
+
+    <!-- Top Issues -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v5M7 10v1" stroke="#F87171" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="7" r="6" stroke="#F87171" stroke-width="1.2"/></svg>
+        </div>
+        <span class="section-title">Top Issues</span>
+      </div>
+      <div class="section-body">
+        <div class="issues">
+
+          <div class="issue">
+            <div class="issue-icon danger">⚡</div>
+            <div>
+              <div class="issue-label">Site Speed</div>
+              <div class="issue-desc">Load time of 6.2s and an LCP of 8.4s are well above acceptable thresholds. Users on mobile or slower connections will experience significant delays — most will leave before the page fully renders.</div>
+            </div>
+            <span class="severity-badge badge-danger">Critical</span>
+          </div>
+
+          <div class="issue">
+            <div class="issue-icon warn">🔍</div>
+            <div>
+              <div class="issue-label">SEO at Risk</div>
+              <div class="issue-desc">Despite a strong SEO score of 92, slow load time directly suppresses search rankings. Google's Core Web Vitals penalise poor LCP, meaning your SEO investment is partially undermined by performance.</div>
+            </div>
+            <span class="severity-badge badge-warn">High</span>
+          </div>
+
+          <div class="issue">
+            <div class="issue-icon info">👤</div>
+            <div>
+              <div class="issue-label">Trust &amp; User Experience</div>
+              <div class="issue-desc">Slow load times and potential layout shifts erode first impressions. Users who experience a poor initial load are significantly less likely to convert, regardless of how good the product or offer is.</div>
+            </div>
+            <span class="severity-badge badge-info">Medium</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Business Impact -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon" style="background:rgba(31,209,194,0.08);border:1px solid rgba(31,209,194,0.2);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10l3-3 2 2 5-5" stroke="#1FD1C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="section-title">Business Impact</span>
+      </div>
+      <div class="section-body">
+        <p class="impact-text">
+          Every second of load time delay reduces conversions by an estimated 7%. At 6.2 seconds, bigmart.com.np is likely losing a meaningful portion of potential customers before they even see the offer — particularly on mobile, where the majority of e-commerce traffic originates.
+        </p>
+        <div class="impact-highlight">
+          <span class="impact-highlight-icon">💡</span>
+          <div class="impact-highlight-text">
+            Reducing load time to under 2.5 seconds — a realistic target — could meaningfully improve conversion rates and recover lost SEO ranking. <strong>The performance gains here are the highest-leverage opportunity on the entire site.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Quick Wins -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon" style="background:rgba(143,191,159,0.08);border:1px solid rgba(143,191,159,0.2);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-6" stroke="#8FBF9F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="section-title">Quick Wins</span>
+      </div>
+      <div class="section-body">
+        <div class="wins">
+
+          <div class="win">
+            <div class="win-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#1FD1C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="win-text">Optimise and compress images using next-gen formats (WebP/AVIF) — typically the single biggest load-time reduction available on image-heavy e-commerce sites.</div>
+          </div>
+
+          <div class="win">
+            <div class="win-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#1FD1C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="win-text">Enable browser caching and keep-alive connections to reduce round-trip time on repeat visits and improve perceived performance across the board.</div>
+          </div>
+
+          <div class="win">
+            <div class="win-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#1FD1C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="win-text">Minify CSS and defer non-critical JavaScript — particularly any render-blocking scripts — to directly improve the Largest Contentful Paint score.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <div class="footer-left">
+      <svg width="20" height="20" viewBox="0 0 120 120" fill="none" style="opacity:0.4;">
+        <path d="M20 75 C20 75, 38 65, 58 48 L100 18 L92 32 L60 55 L78 50 L48 72 L66 68 L32 90 Z" fill="white"/>
+      </svg>
+      <span class="footer-brand">Blackbird</span>
+      <span class="footer-right" style="margin-left:8px;">· Confidential · For client use only</span>
+    </div>
+    <a href="https://blackbird.agency/call" class="footer-cta">
+      Book a Strategy Call →
+    </a>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>
